@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - भारतीय संविधान</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">🇮🇳 भारत का संविधान</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="contact.html" target="_blank">Contact</a></li>
+            <li><button id="signInBtn" class="btn-primary" style="margin-left:10px;">Sign In</button></li>
+        </ul>
+    </nav>
+
+    <!-- Sign-In Popup -->
+    <div id="signInPopup" class="popup-overlay">
+        <div class="popup-content constitution-theme">
+            <h2>Sign In</h2>
+            <form id="signInForm">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email ID" required>
+                <input type="password" name="password" placeholder="Password (optional)">
+                <button type="submit">Sign In</button>
+            </form>
+            <button id="continueWithoutLogin">Continue without Login</button>
+        </div>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="book-loader">
+            <div class="book-cover"></div>
+            <div class="book-pages"></div>
+        </div>
+    </div>
+
+    <!-- Games Section -->
+    <section class="features" style="padding-top: 120px;">
+        <h2 class="section-title">🎮 Interactive Games</h2>
+
+        <div class="features-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
+            
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Constitution Quiz</h3>
+                <p>Test your knowledge of the Indian Constitution with our modern interactive quiz featuring timers and progress tracking.</p>
+                <button class="btn-primary start-game-btn" data-target="constitution-quiz-modern.html" style="margin-top: 20px;">Play Now</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎡</div>
+                <h3>Spin Wheel Game</h3>
+                <p>Spin the wheel to learn about constitutional rights and duties in a fun and engaging way.</p>
+                <button class="btn-primary start-game-btn" data-target="spinwheel.html" style="margin-top: 20px;">Play Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Explore Features</h3>
+                <ul>
+                    <li><a href="#">Constitution PDFs</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="games.html">Interactive Games</a></li>
+                    <li><a href="#">E-Books</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <p>Subscribe to our newsletter for updates on constitutional education.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+                <div class="social-icons">
+                    <a href="#">📱</a>
+                    <a href="#">📸</a>
+                    <a href="#">🌐</a>
+                    <a href="#">📺</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 भारत का संविधान. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script src="loading-animation.js"></script>
+<script>
+document.querySelectorAll('.start-game-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const gameTarget = this.dataset.target;
+        // Store the game target in sessionStorage for game-setup.html to use
+        sessionStorage.setItem('selectedGame', gameTarget);
+        // Route to game-setup.html
+        window.location.href = 'game-setup.html';
+    });
+});
+
+document.getElementById('signInBtn').onclick = function() {
+    document.getElementById('signInPopup').classList.add('active');
+};
+
+document.getElementById('continueWithoutLogin').onclick = function() {
+    document.getElementById('signInPopup').classList.remove('active');
+};
+
+document.getElementById('signInForm').onsubmit = function(e) {
+    e.preventDefault();
+    document.getElementById('signInPopup').classList.remove('active');
+};
+</script>
+</body>
+</html>

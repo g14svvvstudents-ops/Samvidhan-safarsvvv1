@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Setup - भारतीय संविधान</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .setup-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .setup-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .setup-header h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .setup-header p {
+            color: #666;
+            font-size: 1rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .emoji-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(5px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: slideInLeft 0.6s ease-out 0.3s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: #f8f9ff;
+        }
+
+        input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        .game-selection {
+            margin-bottom: 30px;
+            animation: slideInRight 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .game-selection label {
+            margin-bottom: 15px;
+        }
+
+        .game-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .game-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .game-option input[type="radio"] {
+            display: none;
+        }
+
+        .game-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .game-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .game-option label:hover {
+            border-color: #667eea;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            animation: slideInUp 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        .btn-back {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-back:hover {
+            background-color: #e0e0e0;
+            border-color: #d0d0d0;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-animation {
+            animation: successPulse 0.5s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% {
+                transform: scale(0.95);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .note {
+            text-align: center;
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            .setup-container {
+                padding: 40px 25px;
+            }
+
+            .setup-header h1 {
+                font-size: 2rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <div class="setup-header">
+            <span class="emoji-icon">🎮</span>
+            <h1>Game Setup</h1>
+            <p>Ready to test your Constitution knowledge?</p>
+        </div>
+
+        <form id="gameSetupForm">
+            <div class="form-group">
+                <label for="playerName">Player Name</label>
+                <input type="text" id="playerName" name="playerName" placeholder="Enter your name" required>
+                <div class="error-message" id="nameError">Please enter your name</div>
+            </div>
+
+            <div class="game-selection">
+                <label>Select a Game</label>
+                <div class="game-options">
+                    <div class="game-option">
+                        <input type="radio" id="quiz" name="game" value="constitution-quiz-modern.html" required>
+                        <label for="quiz">📚 Quiz</label>
+                    </div>
+                    <div class="game-option">
+                        <input type="radio" id="spinwheel" name="game" value="spinwheel.html">
+                        <label for="spinwheel">🎡 Spin Wheel</label>
+                    </div>
+                </div>
+                <div class="error-message" id="gameError">Please select a game</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-back" onclick="goBack()">Back</button>
+                <button type="submit" class="btn-start">Start Game</button>
+            </div>
+        </form>
+
+        <div class="note">
+            Your progress will be saved to our database
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('gameSetupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const playerName = document.getElementById('playerName').value.trim();
+            const selectedGame = document.querySelector('input[name="game"]:checked');
+
+            // Validation
+            let isValid = true;
+
+            if (!playerName) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+
+            if (!selectedGame) {
+                document.getElementById('gameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('gameError').style.display = 'none';
+            }
+
+            if (!isValid) return;
+
+            // Save player info to localStorage
+            const playerData = {
+                name: playerName,
+                startTime: new Date().toISOString(),
+                game: selectedGame.value
+            };
+
+            localStorage.setItem('currentPlayer', JSON.stringify(playerData));
+
+            // Add success animation
+            const form = document.getElementById('gameSetupForm');
+            form.classList.add('success-animation');
+
+            // Redirect to selected game after a brief delay
+            setTimeout(() => {
+                window.location.href = selectedGame.value;
+            }, 300);
+
+            // Also send to backend API for database storage (this will be implemented when backend is ready)
+            fetch('/api/game-result/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    player_name: playerName,
+                    game_type: selectedGame.value.includes('quiz') ? 'quiz' : 'spinwheel',
+                    score: 0, // Will be updated when game is completed
+                    total_questions: 0,
+                    correct_answers: 0,
+                    wrong_answers: 0
+                })
+            }).then(response => {
+                if (response.ok) {
+                    console.log('Game session started successfully');
+                }
+            }).catch(err => {
+                console.log('Backend API not available yet:', err);
+                // Continue even if backend is not available
+            });
+        });
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Clear error messages on input
+        document.getElementById('playerName').addEventListener('input', function() {
+            if (this.value.trim()) {
+                document.getElementById('nameError').style.display = 'none';
+            }
+        });
+
+        document.querySelectorAll('input[name="game"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('gameError').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

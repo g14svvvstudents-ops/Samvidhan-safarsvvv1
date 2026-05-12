@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Description - Indian Constitution</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .topic-description-page {
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+            background: linear-gradient(135deg, #f0e6ff 0%, #ffe5cc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-description-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .topic-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: titleBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes titleBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-30px);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .title-emoji {
+            display: inline-block;
+            margin-right: 15px;
+            animation: emojiSpin 0.8s ease-in-out forwards;
+        }
+
+        @keyframes emojiSpin {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotateY(180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0);
+            }
+        }
+
+        .topic-description-text {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timer-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFE5CC 0%, #F0E6FF 100%);
+            border-radius: 15px;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        .timer-text {
+            font-size: 1rem;
+            color: #1a237e;
+            font-weight: 600;
+        }
+
+        .countdown {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF9933;
+            min-width: 60px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+            animation: pulseCounter 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseCounter {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(255, 153, 51, 0.5);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF9933 0%, #FF6B35 100%);
+            border-radius: 10px;
+            animation: progressReduce 15s linear forwards;
+        }
+
+        @keyframes progressReduce {
+            from {
+                width: 100%;
+            }
+            to {
+                width: 0%;
+            }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .back-link:hover {
+            color: #FF9933;
+        }
+
+        @media (max-width: 768px) {
+            .topic-description-page {
+                padding: 80px 20px 50px;
+            }
+
+            .topic-description-container {
+                padding: 40px 25px;
+            }
+
+            .topic-title {
+                font-size: 2.2rem;
+            }
+
+            .topic-description-text {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            .countdown {
+                font-size: 1.5rem;
+            }
+
+            .timer-text {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="topic-description-page">
+        <div class="topic-description-container">
+            <h1 class="topic-title" id="topicTitle">Loading...</h1>
+            <p class="topic-description-text" id="topicDescription">Loading topic information...</p>
+            
+            <div class="timer-section">
+                <span class="timer-text">Redirecting in:</span>
+                <span class="countdown" id="countdownTimer">15</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <p class="back-link">Click <a href="spinwheel.html">here</a> to return to the wheel immediately</p>
+        </div>
+    </section>
+
+    <script>
+        // Topic descriptions
+        const topicDescriptions = {
+            'Preamble': {
+                title: '📜 Preamble',
+                emoji: '📜',
+                description: 'The Preamble is the introduction to the Indian Constitution. It tells us what India stands for - we are a sovereign, socialist, secular, democratic republic. It promises justice, liberty, equality, and fraternity to all citizens. Think of it as the Constitution\'s mission statement.'
+            },
+            'Rights': {
+                title: '✊ Fundamental Rights',
+                emoji: '✊',
+                description: 'Fundamental Rights protect every citizen from unfair treatment. They give us freedom of speech, religion, equality before law, and protection from exploitation. These rights ensure we can live with dignity and speak our minds freely. They are the backbone of our democracy.'
+            },
+            'Duties': {
+                title: '🙏 Fundamental Duties',
+                emoji: '🙏',
+                description: 'Fundamental Duties remind us of our responsibilities to the nation. Every citizen should follow the Constitution, respect it, defend the country, protect the environment, and treasure India\'s heritage. Rights come with responsibilities - duties balance our freedoms.'
+            },
+            'DPSP': {
+                title: '🎯 Directive Principles',
+                emoji: '🎯',
+                description: 'Directive Principles guide the government to create a fair and just society. They focus on ensuring everyone has food, shelter, education, healthcare, equal pay for equal work, and environmental protection. They show the path to build a welfare state for all.'
+            },
+            'President': {
+                title: '👑 The President',
+                emoji: '👑',
+                description: 'The President is the constitutional head of India and commander of the Armed Forces. The President is elected for 5 years and represents the nation. While the Prime Minister runs the government, the President is the guardian of the Constitution and a symbol of national unity.'
+            },
+            'Judiciary': {
+                title: '⚖️ The Judiciary',
+                emoji: '⚖️',
+                description: 'The judiciary protects our rights and ensures justice. India\'s court system has the Supreme Court at the top, High Courts in states, and lower courts. Judges can declare laws unconstitutional if they violate our rights. The judiciary keeps the government accountable.'
+            },
+            'Secularism': {
+                title: '🕉️ Secularism',
+                emoji: '🕉️',
+                description: 'Secularism means the state treats all religions equally. India is neither a Hindu state nor a Muslim state - it respects all faiths like Hinduism, Islam, Christianity, Sikhism, Buddhism, and Jainism equally. Everyone has the freedom to practice their religion freely.'
+            },
+            'Equality': {
+                title: '⚡ Right to Equality',
+                emoji: '⚡',
+                description: 'Equality means all citizens have equal rights and opportunities. No one can be treated unfairly based on religion, caste, gender, or birthplace. Everyone is equal before law and deserves the same respect and treatment in education, jobs, and public life.'
+            }
+        };
+
+        // Get topic from URL parameter
+        function getTopicFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('topic') || 'Preamble';
+        }
+
+        // Load and display topic
+        function loadTopic() {
+            const topic = getTopicFromURL();
+            const info = topicDescriptions[topic];
+
+            if (info) {
+                document.getElementById('topicTitle').innerHTML = `<span class="title-emoji">${info.emoji}</span>${info.title}`;
+                document.getElementById('topicDescription').textContent = info.description;
+            }
+
+            startCountdown();
+        }
+
+        // Countdown timer
+        function startCountdown() {
+            let seconds = 15;
+            const countdownElement = document.getElementById('countdownTimer');
+
+            const interval = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    window.location.href = 'spinwheel.html';
+                }
+            }, 1000);
+        }
+
+        // Load topic when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadTopic);
+        } else {
+            loadTopic();
+        }
+    </script>
+
+</body>
+</html>

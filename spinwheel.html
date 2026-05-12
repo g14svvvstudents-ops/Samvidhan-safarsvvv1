@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution Spin Wheel - Indian Constitution</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .spin-wheel-page {
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+            background: linear-gradient(135deg, #FFE5CC 0%, #F0E6FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spin-wheel-wrapper {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .wheel-game-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .wheel-game-subtitle {
+            font-size: 1.3rem;
+            color: #5a6c7d;
+            margin-bottom: 40px;
+        }
+
+        .wheel-display-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .wheel-pointer-style {
+            position: absolute;
+            top: -15px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid #dc143c;
+            z-index: 100;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        #wheelCanvasSpinWheel {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+            background: white;
+            border-radius: 50%;
+        }
+
+        .wheel-spin-btn {
+            background: linear-gradient(135deg, #FF9933 0%, #FF6B35 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 153, 51, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .wheel-spin-btn:hover {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF4500 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        .wheel-spin-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .wheel-spin-btn:disabled {
+            background: linear-gradient(135deg, #ccc 0%, #999 100%);
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        .wheel-instruction-text {
+            font-size: 1rem;
+            color: #5a6c7d;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .spin-wheel-page {
+                padding: 80px 20px 50px;
+            }
+
+            .spin-wheel-wrapper {
+                width: 100%;
+            }
+
+            .wheel-game-title {
+                font-size: 2.2rem;
+            }
+
+            .wheel-game-subtitle {
+                font-size: 1.1rem;
+            }
+
+            #wheelCanvasSpinWheel {
+                width: 300px;
+                height: 300px;
+            }
+
+            .wheel-spin-btn {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="spin-wheel-page">
+        <div class="spin-wheel-wrapper">
+            <h1 class="wheel-game-title">Spin the Constitution Wheel</h1>
+            <p class="wheel-game-subtitle">Learn about different aspects of the Indian Constitution</p>
+            <div class="wheel-display-area">
+                <div class="wheel-pointer-style"></div>
+                <canvas id="wheelCanvasSpinWheel" width="400" height="400"></canvas>
+            </div>
+            
+            <button id="spinBtnWheel" class="wheel-spin-btn">SPIN</button>
+            
+            <p class="wheel-instruction-text">Click the button above to find your topic!</p>
+        </div>
+    </section>
+
+    <script>
+        // Topics for the wheel
+        const wheelTopicsSpinWheel = [
+            'Preamble',
+            'Rights',
+            'Duties',
+            'DPSP',
+            'President',
+            'Judiciary',
+            'Secularism',
+            'Equality'
+        ];
+
+        // Indian flag colors for segments
+        const wheelColorsSpinWheel = [
+            '#FF9933', // Saffron
+            '#FFFFFF', // White
+            '#138808', // Green
+            '#FF9933', // Saffron
+            '#FFFFFF', // White
+            '#138808', // Green
+            '#FF9933', // Saffron
+            '#FFFFFF'  // White
+        ];
+
+        // Text colors for contrast
+        const textColorsSpinWheel = [
+            '#FFFFFF', // White text on Saffron
+            '#1a237e', // Dark text on White
+            '#FFFFFF', // White text on Green
+            '#FFFFFF', // White text on Saffron
+            '#1a237e', // Dark text on White
+            '#FFFFFF', // White text on Green
+            '#FFFFFF', // White text on Saffron
+            '#1a237e'  // Dark text on White
+        ];
+
+        // Wheel state
+        let wheelCanvasSpinWheel = null;
+        let wheelContextSpinWheel = null;
+        let wheelRotationSpinWheel = 0;
+        let wheelIsSpinningSpinWheel = false;
+
+        // Initialize the wheel
+        function initializeWheelSpinWheel() {
+            wheelCanvasSpinWheel = document.getElementById('wheelCanvasSpinWheel');
+            wheelContextSpinWheel = wheelCanvasSpinWheel.getContext('2d');
+            
+            // Set canvas size
+            const size = Math.min(window.innerWidth * 0.8, 400);
+            wheelCanvasSpinWheel.width = size;
+            wheelCanvasSpinWheel.height = size;
+            
+            // Draw the wheel
+            drawWheelSpinWheel();
+            
+            // Add event listeners
+            document.getElementById('spinBtnWheel').addEventListener('click', spinTheWheelSpinWheel);
+        }
+
+        // Draw the wheel
+        function drawWheelSpinWheel() {
+            const canvas = wheelCanvasSpinWheel;
+            const ctx = wheelContextSpinWheel;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) / 2 - 10;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw segments
+            const sliceAngle = (2 * Math.PI) / wheelTopicsSpinWheel.length;
+            
+            for (let i = 0; i < wheelTopicsSpinWheel.length; i++) {
+                const startAngle = wheelRotationSpinWheel + i * sliceAngle;
+                const endAngle = wheelRotationSpinWheel + (i + 1) * sliceAngle;
+                
+                // Draw segment
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.lineTo(centerX, centerY);
+                ctx.fillStyle = wheelColorsSpinWheel[i];
+                ctx.fill();
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Draw text
+                const textAngle = startAngle + sliceAngle / 2;
+                const textX = centerX + Math.cos(textAngle) * (radius * 0.7);
+                const textY = centerY + Math.sin(textAngle) * (radius * 0.7);
+                
+                ctx.save();
+                ctx.translate(textX, textY);
+                ctx.rotate(textAngle + Math.PI / 2);
+                ctx.fillStyle = textColorsSpinWheel[i];
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(wheelTopicsSpinWheel[i], 0, 0);
+                ctx.restore();
+            }
+            
+            // Draw center circle
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 20, 0, 2 * Math.PI);
+            ctx.fillStyle = '#1a237e';
+            ctx.fill();
+            ctx.strokeStyle = '#FF9933';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // Draw border
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#1a237e';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        function ensurePlayerNameSpinWheel() {
+            let currentName = localStorage.getItem('playerName');
+            if (!currentName || !currentName.trim()) {
+                currentName = prompt('Enter your name to start the Spin Wheel');
+                if (!currentName) {
+                    return false;
+                }
+                localStorage.setItem('playerName', currentName.trim());
+            }
+            return true;
+        }
+
+        // Spin the wheel
+        function spinTheWheelSpinWheel() {
+            if (wheelIsSpinningSpinWheel) return;
+            if (!ensurePlayerNameSpinWheel()) return;
+            
+            wheelIsSpinningSpinWheel = true;
+            const spinBtn = document.getElementById('spinBtnWheel');
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'SPINNING...';
+            
+            // Generate random spin
+            const minRotations = 5;
+            const randomDegrees = Math.random() * 360;
+            const totalDegrees = minRotations * 360 + randomDegrees;
+            const endRotation = (wheelRotationSpinWheel + (totalDegrees * Math.PI / 180)) % (2 * Math.PI);
+            
+            // Animate spin
+            const startTime = Date.now();
+            const spinDuration = 4000; // 4 seconds
+            
+            function animateSpinSpinWheel() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                
+                // Cubic-bezier easing: (0.1, 0, 0.2, 1)
+                const easeProgress = cubicBezierSpinWheel(progress, 0.1, 0, 0.2, 1);
+                
+                // Interpolate rotation
+                wheelRotationSpinWheel = (wheelRotationSpinWheel % (2 * Math.PI)) + (easeProgress * (totalDegrees * Math.PI / 180));
+                
+                // Redraw wheel
+                drawWheelSpinWheel();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpinSpinWheel);
+                } else {
+                    // Spin complete
+                    wheelIsSpinningSpinWheel = false;
+                    spinBtn.disabled = false;
+                    spinBtn.textContent = 'SPIN';
+                    
+                    // Calculate selected topic
+                    const selectedTopic = getSelectedTopicSpinWheel();
+                    
+                    // Show topic information for 15 seconds and then return to this page
+                    showTopicInfo(selectedTopic);
+                }
+            }
+            
+            animateSpinSpinWheel();
+        }
+
+        function showTopicInfo(topic) {
+            // Redirect to topic description page with topic as URL parameter
+            window.location.href = `topic-description.html?topic=${encodeURIComponent(topic)}`;
+        }
+
+        // Cubic bezier easing function
+        function cubicBezierSpinWheel(t, p0, p1, p2, p3) {
+            const mt = 1 - t;
+            return mt * mt * mt * p0 + 3 * mt * mt * t * p1 + 3 * mt * t * t * p2 + t * t * t * p3;
+        }
+
+        // Get the selected topic
+        function getSelectedTopicSpinWheel() {
+            let normalizedRotation = wheelRotationSpinWheel % (2 * Math.PI);
+            if (normalizedRotation < 0) {
+                normalizedRotation += 2 * Math.PI;
+            }
+            
+            const sliceAngle = (2 * Math.PI) / wheelTopicsSpinWheel.length;
+            const pointerAngle = 0;
+            const adjustedAngle = (pointerAngle - normalizedRotation + 2 * Math.PI) % (2 * Math.PI);
+            const selectedIndex = Math.floor(adjustedAngle / sliceAngle) % wheelTopicsSpinWheel.length;
+            
+            return wheelTopicsSpinWheel[selectedIndex];
+        }
+
+        // Initialize when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeWheelSpinWheel);
+        } else {
+            initializeWheelSpinWheel();
+        }
+
+        // Redraw on window resize
+        window.addEventListener('resize', function() {
+            if (wheelCanvasSpinWheel) {
+                const size = Math.min(window.innerWidth * 0.8, 400);
+                wheelCanvasSpinWheel.width = size;
+                wheelCanvasSpinWheel.height = size;
+                drawWheelSpinWheel();
+            }
+        });
+    </script>
+
+</body>
+</html>

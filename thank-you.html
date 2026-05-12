@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shukriya! - Indian Constitution</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .thank-you-container {
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+            background: linear-gradient(135deg, #FFE5CC 0%, #F0E6FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thank-you-content {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+        }
+
+        .thank-you-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .thank-you-content h1 {
+            font-size: 2.5rem;
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .thank-you-content p {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .thank-you-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-home-fy {
+            background: linear-gradient(135deg, #FF9933 0%, #FF6B35 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-home-fy:hover {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF4500 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-game-fy {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-game-fy:hover {
+            background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 35, 126, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .thank-you-container {
+                padding: 80px 20px 50px;
+            }
+
+            .thank-you-content {
+                padding: 40px 20px;
+            }
+
+            .thank-you-content h1 {
+                font-size: 2rem;
+            }
+
+            .thank-you-content p {
+                font-size: 1rem;
+            }
+
+            .thank-you-buttons {
+                flex-direction: column;
+            }
+
+            .btn-home-fy, .btn-game-fy {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">🇮🇳 भारत का संविधान</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Thank You Section -->
+    <section class="thank-you-container">
+        <div class="thank-you-content">
+            <div class="thank-you-icon">✅</div>
+            <h1>Shukriya! धन्यवाद!</h1>
+            <p>Aapka message successfully bhej diya gaya hai.</p>
+            <p>Hum aapko jald se jald apne email ya phone se contact karenege.</p>
+            
+            <div class="thank-you-buttons">
+                <a href="index.html" class="btn-home-fy">← Home Page</a>
+                <a href="spinwheel.html" class="btn-game-fy">🎡 Game Khelen →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="#">About Constitution</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Our Team</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">PDFs</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Articles</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <ul>
+                    <li><a href="#">Forums</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 भारत का संविधान. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

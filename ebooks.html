@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-books & Resources - भारतीय संविधान</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">🇮🇳 भारत का संविधान</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="contact.html" target="_blank">Contact</a></li>
+            <li><button id="signInBtn" class="btn-primary" style="margin-left:10px;">Sign In</button></li>
+        </ul>
+    </nav>
+
+    <!-- Sign-In Popup -->
+    <div id="signInPopup" class="popup-overlay">
+        <div class="popup-content constitution-theme">
+            <h2>Sign In</h2>
+            <form id="signInForm">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email ID" required>
+                <input type="password" name="password" placeholder="Password (optional)">
+                <button type="submit">Submit / Sign In</button>
+            </form>
+            <button id="continueWithoutLogin" style="margin-top:10px;">Stay Logged Out / Continue without Login</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 20px 40px; max-width: 900px; margin: 0 auto; min-height: 80vh;">
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <h1 style="color: #128807; font-size: 2.5rem; margin-bottom: 30px; border-bottom: 3px solid #FF9933; padding-bottom: 15px;">
+                📚 E-Books & Learning Resources
+            </h1>
+
+            <div style="color: #333; line-height: 1.8; font-size: 1.1rem;">
+                <p style="margin-bottom: 20px;">
+                    <strong>Digital Learning Resources</strong> for understanding the Indian Constitution. Access comprehensive guides, study materials, and educational content designed to make constitutional learning engaging and accessible for students, citizens, and educators.
+                </p>
+
+                <h2 style="color: #FF9933; margin-top: 40px; margin-bottom: 20px;">Available Resources</h2>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">📖 Constitution Study Guide</h3>
+                    <p>A comprehensive guide covering all aspects of the Indian Constitution, from Preamble to Schedules. Perfect for students preparing for competitive exams.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">PDF Format</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Free Download</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">⚖️ Fundamental Rights Handbook</h3>
+                    <p>Detailed explanations of all six Fundamental Rights with case studies, landmark judgments, and practical examples for better understanding.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">Interactive PDF</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Free Download</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">🏛️ Parliament & Governance</h3>
+                    <p>Learn about the functioning of Parliament, role of President, Prime Minister, and other constitutional authorities.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">Video Course</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Premium</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">📋 Fundamental Duties Guide</h3>
+                    <p>Complete guide to the 11 Fundamental Duties with real-life examples and ways to practice them in daily life.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">PDF Format</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Free Download</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">🎯 Directive Principles Companion</h3>
+                    <p>Understanding the Directive Principles of State Policy and their role in establishing a welfare state.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">Study Material</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Free Download</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9f9f9; padding: 20px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">📝 Constitutional Amendments Overview</h3>
+                    <p>Timeline of all constitutional amendments with explanations of major changes and their impact on Indian democracy.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="background: #FF9933; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">Reference Guide</span>
+                        <span style="background: #128807; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem; margin-left: 10px;">Free Download</span>
+                    </div>
+                </div>
+
+                <h2 style="color: #FF9933; margin-top: 40px; margin-bottom: 20px;">Learning Tools & Features</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 100%); padding: 20px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">🎮</div>
+                        <h4 style="color: #128807; margin-bottom: 10px;">Interactive Games</h4>
+                        <p>Learn through fun games and quizzes designed for different age groups.</p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 100%); padding: 20px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">📊</div>
+                        <h4 style="color: #128807; margin-bottom: 10px;">Progress Tracking</h4>
+                        <p>Monitor your learning progress and get personalized recommendations.</p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 100%); padding: 20px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">📱</div>
+                        <h4 style="color: #128807; margin-bottom: 10px;">Mobile Friendly</h4>
+                        <p>Access all resources on your smartphone or tablet anytime, anywhere.</p>
+                    </div>
+                </div>
+
+                <h2 style="color: #FF9933; margin-top: 40px; margin-bottom: 20px;">For Educators & Institutions</h2>
+
+                <p style="margin-bottom: 20px;">Special resources for teachers, professors, and educational institutions:</p>
+
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li style="margin-bottom: 15px;"><strong>Lesson Plans:</strong> Ready-to-use classroom materials for different grade levels</li>
+                    <li style="margin-bottom: 15px;"><strong>Assessment Tools:</strong> Quizzes and tests to evaluate student understanding</li>
+                    <li style="margin-bottom: 15px;"><strong>Visual Aids:</strong> Charts, diagrams, and infographics for better explanation</li>
+                    <li style="margin-bottom: 15px;"><strong>Case Studies:</strong> Real-world examples of constitutional principles in action</li>
+                    <li style="margin-bottom: 15px;"><strong>Group Activities:</strong> Collaborative learning exercises and projects</li>
+                </ul>
+
+                <div style="background: #e8f5e8; padding: 25px; border-radius: 8px; border-left: 4px solid #128807; margin-bottom: 20px;">
+                    <h3 style="color: #128807; margin-bottom: 15px;">🚀 Coming Soon</h3>
+                    <p style="margin-bottom: 10px;"><strong>Advanced Features:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>AI-powered personalized learning paths</li>
+                        <li>Virtual reality tours of Parliament</li>
+                        <li>Live webinars with constitutional experts</li>
+                        <li>Multi-language support for regional languages</li>
+                        <li>Integration with school curriculum standards</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 100%); border-radius: 8px; color: #333;">
+                    <strong>Key Takeaway:</strong> Our digital resources are designed to make constitutional learning engaging, accessible, and effective. Whether you're a student, teacher, or citizen, these materials will help you understand and appreciate the world's largest written constitution.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="btn-primary" style="display: inline-block; padding: 15px 40px; text-decoration: none; border-radius: 5px; background: #FF9933; color: white; font-weight: 600; transition: background 0.3s;">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Explore Features</h3>
+                <ul>
+                    <li><a href="Preamble.html">Constitution PDFs</a></li>
+                    <li><a href="topic.html">Case Studies</a></li>
+                    <li><a href="games.html">Interactive Games</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <p>Subscribe to our newsletter for updates on constitutional education.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+                <div class="social-icons">
+                    <a href="#">📱</a>
+                    <a href="#">📸</a>
+                    <a href="#">🌐</a>
+                    <a href="#">📺</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 भारत का संविधान. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="loading-animation.js"></script>
+    <script>
+        // Sign-In Button Event Listener
+        document.getElementById('signInBtn').onclick = function() {
+            document.getElementById('signInPopup').classList.add('active');
+        };
+
+        // Sign-In Popup Logic
+        document.getElementById('continueWithoutLogin').onclick = function() {
+            document.getElementById('signInPopup').classList.remove('active');
+        };
+        document.getElementById('signInForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('signInPopup').classList.remove('active');
+        };
+    </script>
+</body>
+</html>

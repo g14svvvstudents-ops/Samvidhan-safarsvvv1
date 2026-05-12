@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution Quiz - Modern Interactive Learning</title>
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-color: #00d4aa;
+            --danger-color: #ff6b6b;
+            --warning-color: #ffa502;
+            --dark-bg: #0f0f1e;
+            --card-bg: #1a1a2e;
+            --border-color: #2d2d44;
+            --text-light: #e0e0ff;
+            --text-secondary: #a0a0c0;
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== QUIZ CONTAINER ===== */
+        .quiz-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .quiz-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .header-card:hover {
+            border-color: var(--success-color);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+        }
+
+        .header-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .header-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== TIMER CIRCLE ===== */
+        .timer-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .timer-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-background {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 8;
+        }
+
+        .timer-progress {
+            fill: none;
+            stroke: var(--success-color);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 282.7;
+            stroke-dashoffset: 0;
+            transition: all 0.1s linear;
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--success-color);
+        }
+
+        .timer-text.warning {
+            color: var(--warning-color);
+        }
+
+        .timer-text.danger {
+            color: var(--danger-color);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ===== MAIN QUESTION CARD ===== */
+        .question-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* ===== OPTIONS GRID ===== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-gradient);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+        }
+
+        .option.correct {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2) 0%, rgba(0, 212, 170, 0.1) 100%);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger-color);
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(255, 107, 107, 0.1) 100%);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ===== FEEDBACK MESSAGE ===== */
+        .feedback {
+            display: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2) 0%, rgba(0, 212, 170, 0.1) 100%);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(255, 107, 107, 0.1) 100%);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        /* ===== BUTTONS ===== */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-next {
+            background: var(--primary-gradient);
+            color: white;
+            display: none;
+        }
+
+        .btn-next.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ===== RESULT SCREEN ===== */
+        .result-screen {
+            display: none;
+            animation: slideUp 0.8s ease;
+        }
+
+        .result-screen.show {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .result-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ===== SCORE DISPLAY ===== */
+        .score-display {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.1) 0%, transparent 70%);
+            animation: pulse-bg 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .score-circle-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* ===== PERFORMANCE ANALYSIS ===== */
+        .performance-section {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .performance-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .performance-stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-action {
+            padding: 15px 30px;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-action:hover {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, transparent 100%);
+            transform: translateY(-3px);
+        }
+
+        .btn-action.primary {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        .btn-action.primary:hover {
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ===== EXPLANATION ===== */
+        .explanation {
+            display: none;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .quiz-header {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .quiz-container {
+                padding: 0 10px;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .score-circle {
+                width: 120px;
+                height: 120px;
+                font-size: 2.5rem;
+            }
+
+            .result-title {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-wrapper">
+        <div class="quiz-container">
+            <!-- ===== HEADER SECTION ===== -->
+            <div class="quiz-header">
+                <!-- Score Card -->
+                <div class="header-card">
+                    <div class="header-label">Score</div>
+                    <div class="header-value" id="liveScore">0</div>
+                </div>
+
+                <!-- Timer Card -->
+                <div class="header-card">
+                    <div class="header-label">Time Left</div>
+                    <div class="timer-circle">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle class="timer-background" cx="50" cy="50" r="45"></circle>
+                            <circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="timer-text" id="timerText">30</div>
+                    </div>
+                </div>
+
+                <!-- Question Progress Card -->
+                <div class="header-card">
+                    <div class="header-label">Progress</div>
+                    <div class="header-value" id="questionProgress">1/8</div>
+                </div>
+            </div>
+
+            <!-- ===== PROGRESS BAR ===== -->
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>Quiz Progress</span>
+                    <span id="progressPercent">12%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- ===== QUIZ SCREEN ===== -->
+            <div id="quizScreen">
+                <!-- Question Card -->
+                <div class="question-card">
+                    <span class="question-number" id="questionNumber">Question 1</span>
+                    <div class="question-text" id="questionText"></div>
+
+                    <!-- Options Grid -->
+                    <div class="options-grid" id="optionsContainer"></div>
+
+                    <!-- Feedback Message -->
+                    <div class="feedback" id="feedback"></div>
+
+                    <!-- Explanation -->
+                    <div class="explanation" id="explanation"></div>
+                </div>
+
+                <!-- Next Button removed: auto-advance enabled -->
+            </div>
+
+            <!-- ===== RESULT SCREEN ===== -->
+            <div id="resultScreen" class="result-screen">
+                <!-- Result Header -->
+                <div class="result-header">
+                    <div class="result-icon" id="resultIcon">🎉</div>
+                    <div class="result-title" id="resultTitle">Excellent!</div>
+                    <div class="result-subtitle">Check your performance below</div>
+                </div>
+
+                <!-- Score Display -->
+                <div class="score-display">
+                    <div class="score-circle" id="finalScore">0/8</div>
+                    <div class="score-circle-text" id="scorePercentage">0%</div>
+                </div>
+
+                <!-- Performance Analysis -->
+                <div class="performance-section">
+                    <div class="section-title">📊 Performance Analysis</div>
+                    <div class="performance-stat">
+                        <span class="stat-label">Correct Answers</span>
+                        <span class="stat-value" id="correctCount">0</span>
+                    </div>
+                    <div class="performance-stat">
+                        <span class="stat-label">Incorrect Answers</span>
+                        <span class="stat-value" id="incorrectCount">0</span>
+                    </div>
+                    <div class="performance-stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracyScore">0%</span>
+                    </div>
+                    <div class="performance-stat">
+                        <span class="stat-label">Performance Level</span>
+                        <span class="stat-value" id="performanceLevel">Beginner</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-action primary" onclick="restartQuiz()">🔄 Restart Quiz</button>
+                    <button class="btn-action" onclick="goHome()">🏠 Go to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== QUIZ DATA =====
+        const quizData = [
+            {
+                question: "What is the total number of Articles in the Indian Constitution?",
+                options: [
+                    "370 Articles",
+                    "395 Articles",
+                    "400 Articles",
+                    "365 Articles"
+                ],
+                correct: 1,
+                explanation: "The Indian Constitution has 395 Articles divided into 22 Parts. It is the longest written constitution of any independent nation."
+            },
+            {
+                question: "In which year was the Indian Constitution adopted?",
+                options: [
+                    "1947",
+                    "1949",
+                    "1950",
+                    "1951"
+                ],
+                correct: 2,
+                explanation: "The Constitution was adopted on November 26, 1949, and came into effect on January 26, 1950. January 26 is celebrated as Republic Day."
+            },
+            {
+                question: "Who is known as the Father of the Indian Constitution?",
+                options: [
+                    "Jawaharlal Nehru",
+                    "Dr. B.R. Ambedkar",
+                    "Rajendra Prasad",
+                    "Subhas Chandra Bose"
+                ],
+                correct: 1,
+                explanation: "Dr. B.R. Ambedkar was the Chairman of the Drafting Committee and played a crucial role in framing the Constitution."
+            },
+            {
+                question: "How many Fundamental Rights are mentioned in the Indian Constitution?",
+                options: [
+                    "5 Rights",
+                    "6 Rights",
+                    "7 Rights",
+                    "8 Rights"
+                ],
+                correct: 1,
+                explanation: "There are 6 fundamental rights listed in Part III of the Constitution: Right to Equality, Right to Freedom, Right Against Exploitation, Right to Freedom of Religion, Cultural and Educational Rights, and Right to Constitutional Remedies."
+            },
+            {
+                question: "Which article of the Indian Constitution abolishes untouchability?",
+                options: [
+                    "Article 15",
+                    "Article 16",
+                    "Article 17",
+                    "Article 18"
+                ],
+                correct: 2,
+                explanation: "Article 17 specifically abolishes untouchability and forbids its practice in any form. This was a landmark provision protecting human dignity."
+            },
+            {
+                question: "What is the minimum age requirement to be eligible for the office of President of India?",
+                options: [
+                    "30 years",
+                    "35 years",
+                    "40 years",
+                    "45 years"
+                ],
+                correct: 1,
+                explanation: "A person must be at least 35 years of age and an Indian citizen to be eligible to become the President of India as per Article 58."
+            },
+            {
+                question: "The Directive Principles of State Policy are mentioned in which part of the Constitution?",
+                options: [
+                    "Part II",
+                    "Part III",
+                    "Part IV",
+                    "Part V"
+                ],
+                correct: 2,
+                explanation: "Part IV (Articles 36-51) contains the Directive Principles of State Policy, which guide the State in making laws and policies."
+            },
+            {
+                question: "Which of the following is NOT a feature of the Indian Constitution?",
+                options: [
+                    "Secular State",
+                    "Democratic Government",
+                    "Unitary System",
+                    "Parliamentary Form of Government"
+                ],
+                correct: 2,
+                explanation: "India has a Federal system of government (not unitary). It is a union of states with a central government, making it a federal structure."
+            }
+        ];
+
+        // ===== QUIZ STATE =====
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft = 30;
+        let quizActive = true;
+        let timerInterval;
+        let answered = false;
+        let userAnswers = [];
+
+        // ===== DOM ELEMENTS =====
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        // const nextBtn = document.getElementById('nextBtn');
+        const feedback = document.getElementById('feedback');
+        const explanation = document.getElementById('explanation');
+        const timerText = document.getElementById('timerText');
+        const timerProgress = document.getElementById('timerProgress');
+        const liveScore = document.getElementById('liveScore');
+        const questionProgress = document.getElementById('questionProgress');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const questionNumber = document.getElementById('questionNumber');
+
+        // ===== INITIALIZE QUIZ =====
+        function initQuiz() {
+            loadQuestion();
+            startTimer();
+        }
+
+        // ===== LOAD QUESTION =====
+        function loadQuestion() {
+            if (currentQuestion >= quizData.length) {
+                endQuiz();
+                return;
+            }
+
+            answered = false;
+            feedback.classList.remove('show');
+            explanation.classList.remove('show');
+            // nextBtn.classList.remove('show');
+
+            const question = quizData[currentQuestion];
+            questionText.innerHTML = question.question;
+            questionNumber.innerHTML = `Question ${currentQuestion + 1}`;
+
+            // Update progress
+            updateProgress();
+
+            // Clear options
+            optionsContainer.innerHTML = '';
+
+            // Create option buttons
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Reset timer
+            timeLeft = 30;
+            updateTimerDisplay();
+        }
+
+        // ===== SELECT OPTION =====
+        function selectOption(index) {
+            if (answered) return;
+
+            answered = true;
+            clearInterval(timerInterval);
+
+            const question = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const isCorrect = index === question.correct;
+
+            // Update user answers
+            userAnswers.push({
+                question: question.question,
+                selected: question.options[index],
+                correct: question.options[question.correct],
+                isCorrect: isCorrect
+            });
+
+            // Mark options
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                } else if (i === index && !isCorrect) {
+                    opt.classList.add('incorrect');
+                } else if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+
+            // Show feedback and explanation (optional, can be removed if you want instant skip)
+            if (isCorrect) {
+                score++;
+                feedback.innerHTML = '✅ Correct Answer!';
+                feedback.classList.add('correct', 'show');
+            } else {
+                feedback.innerHTML = '❌ Wrong Answer!';
+                feedback.classList.add('incorrect', 'show');
+            }
+            explanation.innerHTML = `<strong>Explanation:</strong> ${question.explanation}`;
+            explanation.classList.add('show');
+
+            animateScoreUpdate();
+
+            // Immediately go to next question (no delay, no button)
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    loadQuestion();
+                    startTimer();
+                } else {
+                    endQuiz();
+                }
+            }, 300); // 0.3s for user to see feedback, set to 0 for instant skip
+        }
+
+        // ===== ANIMATE SCORE UPDATE =====
+        function animateScoreUpdate() {
+            const currentScore = parseInt(liveScore.innerHTML);
+            if (currentScore < score) {
+                liveScore.innerHTML = score;
+                liveScore.style.animation = 'none';
+                setTimeout(() => {
+                    liveScore.style.animation = 'bounce 0.6s ease';
+                }, 10);
+            }
+        }
+
+        // ===== START TIMER =====
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    if (!answered) {
+                        selectOption(-1); // Auto select wrong answer
+                    }
+                }
+            }, 1000);
+        }
+
+        // ===== UPDATE TIMER DISPLAY =====
+        function updateTimerDisplay() {
+            timerText.innerHTML = timeLeft;
+
+            // Update progress circle
+            const circumference = 282.7;
+            const progress = ((30 - timeLeft) / 30) * circumference;
+            timerProgress.style.strokeDashoffset = circumference - progress;
+
+            // Change color based on time
+            if (timeLeft <= 5) {
+                timerText.classList.add('danger');
+                timerText.classList.remove('warning');
+            } else if (timeLeft <= 10) {
+                timerText.classList.add('warning');
+                timerText.classList.remove('danger');
+            } else {
+                timerText.classList.remove('warning', 'danger');
+            }
+        }
+
+        // ===== UPDATE PROGRESS =====
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressPercent.innerHTML = Math.round(progress) + '%';
+            questionProgress.innerHTML = (currentQuestion + 1) + '/' + quizData.length;
+        }
+
+        // ===== NEXT QUESTION =====
+        // Next button logic removed
+
+        // ===== END QUIZ =====
+        function endQuiz() {
+            quizScreen.style.display = 'none';
+            resultScreen.classList.add('show');
+            showResults();
+        }
+
+        // ===== SHOW RESULTS =====
+        function showResults() {
+            const totalQuestions = quizData.length;
+            const percentage = (score / totalQuestions) * 100;
+
+            document.getElementById('finalScore').innerHTML = score + '/' + totalQuestions;
+            document.getElementById('scorePercentage').innerHTML = percentage.toFixed(1) + '%';
+            document.getElementById('correctCount').innerHTML = score;
+            document.getElementById('incorrectCount').innerHTML = totalQuestions - score;
+            document.getElementById('accuracyScore').innerHTML = percentage.toFixed(1) + '%';
+
+            // Determine performance level
+            let performanceLevel = '';
+            let resultIcon = '';
+            let resultTitle = '';
+
+            if (percentage === 100) {
+                performanceLevel = '⭐ Perfect Score!';
+                resultIcon = '🏆';
+                resultTitle = 'Outstanding!';
+            } else if (percentage >= 80) {
+                performanceLevel = '⭐⭐⭐⭐ Excellent';
+                resultIcon = '🎉';
+                resultTitle = 'Excellent!';
+            } else if (percentage >= 60) {
+                performanceLevel = '⭐⭐⭐ Good';
+                resultIcon = '👍';
+                resultTitle = 'Good Job!';
+            } else if (percentage >= 40) {
+                performanceLevel = '⭐⭐ Fair';
+                resultIcon = '📚';
+                resultTitle = 'Keep Learning!';
+            } else {
+                performanceLevel = '⭐ Needs Improvement';
+                resultIcon = '💪';
+                resultTitle = 'Practice More!';
+            }
+
+            document.getElementById('performanceLevel').innerHTML = performanceLevel;
+            document.getElementById('resultIcon').innerHTML = resultIcon;
+            document.getElementById('resultTitle').innerHTML = resultTitle;
+        }
+
+        // ===== RESTART QUIZ =====
+        function restartQuiz() {
+            location.reload();
+        }
+
+        // ===== GO HOME =====
+        function goHome() {
+            window.location.href = 'games.html';
+        }
+
+        // ===== START QUIZ =====
+        initQuiz();
+    </script>
+</body>
+</html>
